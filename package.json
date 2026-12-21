@@ -6,7 +6,7 @@
     "frontend"
   ],
   "scripts": {
-    "build:frontend": "node -e \"const fs=require('fs'),p=require('path'),cp=require('child_process');const b=fs.existsSync('frontend/node_modules/.bin/craco')?p.resolve('frontend/node_modules/.bin/craco'):p.resolve('node_modules/.bin/craco');cp.execFileSync(b,['build'],{cwd:'frontend',stdio:'inherit',env:{...process.env,REACT_APP_API_URL:''}})\"",
+    "build:frontend": "node -e \"const fs=require('fs'),p=require('path'),cp=require('child_process');const b=fs.existsSync('frontend/node_modules/.bin/craco')?p.resolve('frontend/node_modules/.bin/craco'):p.resolve('node_modules/.bin/craco');cp.execFileSync(b,['build'],{cwd:'frontend',stdio:'inherit',env:{...process.env,NODE_ENV:'production',BABEL_ENV:'production',FAST_REFRESH:'false',REACT_APP_API_URL:''}})\"",
     "build": "npm run build:frontend",
     "dev": "node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('frontend/build/index.html'))cp.execSync('npm run build:frontend',{stdio:'inherit'})\" && node server.js",
     "start": "node server.js",
